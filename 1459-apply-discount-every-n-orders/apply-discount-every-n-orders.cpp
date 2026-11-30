@@ -1,6 +1,6 @@
 
 class Cashier {
-    unordered_map<int, int> price;
+    int price[201] = {};
     int n, discount, count = 0;
 
 public:
@@ -18,18 +18,11 @@ public:
         for (int i = 0; i < product.size(); i++)
             bill += price[product[i]] * amount[i];
 
-        count++;
-
-        if (count % n == 0)
+        if (++count == n) {
             bill *= (100 - discount) / 100.0;
+            count = 0;
+        }
 
         return bill;
     }
 };
-
-
-/**
- * Your Cashier object will be instantiated and called as such:
- * Cashier* obj = new Cashier(n, discount, products, prices);
- * double param_1 = obj->getBill(product,amount);
- */
